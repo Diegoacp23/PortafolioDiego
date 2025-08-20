@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio de Diego Campos</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <style>
+        .hero {
+            position: relative;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end; /* Align to the bottom of the container */
+            text-align: center;
+            padding-bottom: 2rem;
+            
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: translate(-50%, -50%);
+            z-index: -2; /* Set to -2 to place it behind the overlay */
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5); /* Black filter with 50% opacity */
+            z-index: -1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            padding-top: 5rem;
+        }
+
+        /* Styles for the falling letters animation */
+        .anim-letter {
+            display: inline-block;
+            opacity: 0;
+            animation: fall-in 1s forwards ease-out;
+            text-shadow: 2px 2px 4px #000000;
+        }
+        .anim-word {
+            display: inline-block;
+        }
+
+        @keyframes fall-in {
+            0% {
+                opacity: 0;
+                transform: translateY(-50px);
+                filter: blur(5px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        /* Fade-in animation for the button */
+        .btn-fade-in {
+            opacity: 0;
+            animation: fade-in 1s forwards ease-out 1.5s; /* 1.5s delay after letters finish */
+        }
+        @keyframes fade-in {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            transition: transform 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">Diego Campos</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#inicio">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#acerca">Acerca de Mí</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#proyectos">Proyectos</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contacto">Contacto</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <div class="hero-overlay"></div>
+        <video autoplay muted loop class="hero-video">
+            <source src="videoplayback.webm" type="video/webm">
+        </video>
+        <div class="container hero-content">
+            <h1 class="display-4">
+                <span class="anim-word">
+                    <span class="anim-letter">¡</span>
+                    <span class="anim-letter">H</span>
+                    <span class="anim-letter">o</span>
+                    <span class="anim-letter">l</span>
+                    <span class="anim-letter">a</span>
+                    <span class="anim-letter">!</span>
+                </span> 
+                <br>
+                <span class="anim-word">
+                    <span class="anim-letter">S</span>
+                    <span class="anim-letter">o</span>
+                    <span class="anim-letter">y</span>
+                </span>
+                <br>
+                <span class="anim-word">
+                    <span class="anim-letter">D</span>
+                    <span class="anim-letter">i</span>
+                    <span class="anim-letter">e</span>
+                    <span class="anim-letter">g</span>
+                    <span class="anim-letter">o</span>
+                </span>
+                <br>
+                <span class="anim-word">
+                    <span class="anim-letter">C</span>
+                    <span class="anim-letter">a</span>
+                    <span class="anim-letter">m</span>
+                    <span class="anim-letter">p</span>
+                    <span class="anim-letter">o</span>
+                    <span class="anim-letter">s</span>
+                </span>
+            </h1>
+            <p class="lead mt-3" style="text-shadow: 2px 2px 4px #000000;">Desarrollador Web Full Stack | Creador de Soluciones Digitales</p>
+            <a href="#proyectos" class="btn btn-primary btn-lg mt-4 btn-fade-in">Ver Mis Proyectos</a>
+        </div>
+    </section>
+
+    <section id="acerca" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">Acerca de Mí</h2>
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center">
+                    <img src="perfil.jpeg" alt="Diego Campos" class="img-fluid rounded-circle mb-3 border border-3 border-dark" style="width: 200px; height: 200px; object-fit: cover;">
+                </div>
+                <div class="col-md-8">
+                    <p class="lead">Soy un programador con experiencia en el desarrollo de soluciones web, appwebs y apps. Me especializo en PHP, JavaScript, CSS, HTML5, Kotlin... Bases de datos SQL y Oracle, frameworks como React, Laravel, Nodejs. Tengo un enfoque en la creación de código limpio, eficiente y bien documentado.</p>
+                    <p>Mi objetivo es crear soluciones digitales que no solo funcionen, sino que también ofrezcan una excelente experiencia de usuario. Siempre estoy aprendiendo y adaptándome a las nuevas tecnologías para entregar el mejor trabajo posible.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="proyectos" class="py-5 bg-white">
+        <div class="container">
+            <h2 class="text-center mb-4">Mis Proyectos Destacados</h2>
+            <div class="row">
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow project-card">
+                        <img src="proyect1.jpeg" class="card-img-top" alt="Proyecto 1">
+                        <div class="card-body">
+                            <h5 class="card-title">Proyecto 1</h5>
+                            <p class="card-text">Una breve descripción de lo que hace el proyecto. Por ejemplo: "Una aplicación web de gestión de tareas con persistencia de datos."</p>
+                            <p class="text-muted small">Tecnologías: JavaScript, HTML, CSS, Bootstrap</p>
+                            <a href="#" class="btn btn-primary d-block mt-3">Ver Demo</a>
+                            <a href="#" class="btn btn-outline-secondary d-block mt-2">Código en GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow project-card">
+                        <img src="proyect1.jpeg" class="card-img-top" alt="Proyecto 2">
+                        <div class="card-body">
+                            <h5 class="card-title"> Proyecto 2</h5>
+                            <p class="card-text">Descripción de tu segundo proyecto. Explica qué problema resuelve o qué función tiene.</p>
+                            <p class="text-muted small">Tecnologías: Python, Django, PostgreSQL</p>
+                            <a href="#" class="btn btn-primary d-block mt-3">Ver Demo</a>
+                            <a href="#" class="btn btn-outline-secondary d-block mt-2">Código en GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card shadow project-card">
+                        <img src="proyect3.jpg" class="card-img-top" alt="Proyecto 3">
+                        <div class="card-body">
+                            <h5 class="card-title">Proyecto 3</h5>
+                            <p class="card-text">Breve descripción de tu tercer proyecto y sus características clave.</p>
+                            <p class="text-muted small">Tecnologías: React, Node.js, Express</p>
+                            <a href="#" class="btn btn-primary d-block mt-3">Ver Demo</a>
+                            <a href="#" class="btn btn-outline-secondary d-block mt-2">Código en GitHub</a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-5 bg-light">
+        <div class="container">
+            <h2 class="text-center mb-4">¡Hablemos!</h2>
+            <p class="text-center lead">Estoy disponible para nuevos proyectos y colaboraciones.</p>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <form>
+                        <div class="mb-3">
+                            <label for="nombre" class="form-label">Nombre</label>
+                            <input type="text" class="form-control" id="nombre">
+                        </div>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Correo Electrónico</label>
+                            <input type="email" class="form-control" id="email">
+                        </div>
+                        <div class="mb-3">
+                            <label for="mensaje" class="form-label">Mensaje</label>
+                            <textarea class="form-control" id="mensaje" rows="5"></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary d-block w-100">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-dark text-white text-center py-4">
+        <div class="container">
+            <p class="mb-0">&copy; 2023 Diego Campos. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const letters = document.querySelectorAll('.anim-letter');
+            letters.forEach((letter, index) => {
+                letter.style.animationDelay = `${index * 0.05}s`;
+            });
+        });
+    </script>
+</body>
+</html>
